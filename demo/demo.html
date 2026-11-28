@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>calc-core demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center;
+           min-height: 100vh; background: #14161a; color: #eee; margin: 0; }
+    main { width: 320px; }
+    #display { background: #20242c; border-radius: 10px; padding: 18px;
+               font-size: 2rem; text-align: right; margin-bottom: 14px;
+               min-height: 2.4em; word-break: break-all; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 18px; font-size: 1.2rem; border: 0; border-radius: 8px;
+             background: #2c313b; color: #eee; cursor: pointer; }
+    button:hover { background: #3a4150; }
+    #status { margin-top: 12px; font-size: .85rem; color: #9aa3b2; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="display">0</div>
+    <div class="keys" id="keys"></div>
+    <div id="status">core: /api/evaluate</div>
+  </main>
+  <script type="module">
+    const display = document.getElementById('display');
+    const status = document.getElementById('status');
+    let expression = '';
+
+    for (const key of ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','⌫','=']) {
+      const btn = document.createElement('button');
+      btn.textContent = key;
+      btn.addEventListener('click', () => handle(key));
+      document.getElementById('keys').appendChild(btn);
+    }
+
+    async function handle(key) {
+      if (key === 'C') { expression = ''; display.textContent = '0'; status.textContent = 'cleared'; return; }
+      if (key === '⌫') { expression = expression.slice(0, -1); display.textContent = expression || '0'; return; }
+      if (key === '=') {
+        try {
+          const res = await fetch('/api/evaluate?q=' + encodeURIComponent(expression));
+          const body = await res.json();
+          if (!res.ok) throw new Error(body.message);
+          expression = String(body.result);
+          display.textContent = expression;
+          status.textContent = 'ok';
+        } catch (err) { status.textContent = err.message; }
+        return;
+      }
+      expression += key;
+      display.textContent = expression;
+    }
+
+    addEventListener('keydown', (e) => {
+      if (/[0-9.+\-*/()]/.test(e.key)) handle(e.key);
+      else if (e.key === 'Enter' || e.key === '=') handle('=');
+      else if (e.key === 'Backspace') handle('⌫');
+      else if (e.key === 'Escape') handle('C');
+    });
+  </script>
+</body>
+</html>

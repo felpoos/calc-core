@@ -1,0 +1,40 @@
+{
+  "name": "@[SEU_HANDLE]/calc-core",
+  "version": "1.1.0",
+  "description": "Dependency-free calculator evaluation core: a pure tokenizer, shunting-yard parser and evaluator extracted from a browser calculator, with keyboard and display adapters kept separate.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/index.js && node --check src/tokenize.js && node --check src/evaluate.js",
+    "demo": "node demo/serve.js"
+  },
+  "keywords": [
+    "calculator",
+    "expression",
+    "parser",
+    "shunting-yard",
+    "dependency-free",
+    "browser"
+  ],
+  "author": "[SEU NOME] (https://github.com/[SEU_HANDLE])",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/[SEU_HANDLE]/calc-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/[SEU_HANDLE]/calc-core/issues"
+  },
+  "homepage": "https://github.com/[SEU_HANDLE]/calc-core#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
