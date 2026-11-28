@@ -6,7 +6,7 @@ please keep it that way.
 ## Getting started
 
 ```bash
-git clone https://github.com/[SEU_HANDLE]/calc-core.git
+git clone https://github.com/felpoos/calc-core.git
 cd calc-core
 node --test
 ```

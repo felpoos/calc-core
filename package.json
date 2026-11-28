@@ -1,5 +1,5 @@
 {
-  "name": "@[SEU_HANDLE]/calc-core",
+  "name": "@felpoos/calc-core",
   "version": "1.1.0",
   "description": "Dependency-free calculator evaluation core: a pure tokenizer, shunting-yard parser and evaluator extracted from a browser calculator, with keyboard and display adapters kept separate.",
   "type": "module",
@@ -25,15 +25,15 @@
     "dependency-free",
     "browser"
   ],
-  "author": "[SEU NOME] (https://github.com/[SEU_HANDLE])",
+  "author": "felpoos (https://github.com/felpoos)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/[SEU_HANDLE]/calc-core.git"
+    "url": "git+https://github.com/felpoos/calc-core.git"
   },
   "bugs": {
-    "url": "https://github.com/[SEU_HANDLE]/calc-core/issues"
+    "url": "https://github.com/felpoos/calc-core/issues"
   },
-  "homepage": "https://github.com/[SEU_HANDLE]/calc-core#readme",
+  "homepage": "https://github.com/felpoos/calc-core#readme",
   "engines": {
     "node": ">=18"
   }

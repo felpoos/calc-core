@@ -11,13 +11,13 @@ so the expression logic can be reused, embedded and reasoned about on its own.
 ## Install
 
 ```bash
-npm install @[SEU_HANDLE]/calc-core
+npm install @felpoos/calc-core
 ```
 
 ## Usage
 
 ```js
-import { evaluate, tokenize } from '@[SEU_HANDLE]/calc-core';
+import { evaluate, tokenize } from '@felpoos/calc-core';
 
 evaluate('2+3*4');        // 14
 evaluate('(2+3)*4');      // 20
